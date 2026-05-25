@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ProcuraAi</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#08142d,#0b1f46);
+  color:white;
+  text-align:center;
+}
+
+.container{
+  margin-top:120px;
+  padding:20px;
+}
+
+h1{
+  font-size:48px;
+  margin-bottom:10px;
+}
+
+.sub{
+  font-size:22px;
+  opacity:.9;
+  margin-bottom:30px;
+}
+
+.search-box{
+  display:flex;
+  justify-content:center;
+  max-width:700px;
+  margin:auto;
+}
+
+input{
+  width:70%;
+  padding:18px;
+  font-size:20px;
+  border:none;
+  outline:none;
+  border-radius:40px 0 0 40px;
+}
+
+button{
+  padding:18px 30px;
+  border:none;
+  background:#29b6f6;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  border-radius:0 40px 40px 0;
+}
+
+button:hover{
+  background:#10a8ec;
+}
+
+.sugestoes{
+  margin-top:25px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+}
+
+.tag{
+  background:#24364f;
+  padding:12px 20px;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+#resposta{
+  max-width:800px;
+  margin:40px auto;
+  background:#18263d;
+  padding:25px;
+  border-radius:20px;
+  font-size:22px;
+  text-align:left;
+}
+
+footer{
+  margin-top:60px;
+  opacity:.7;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>ProcuraAi</h1>
+<div class="sub">Seu buscador inteligente 🤖</div>
+
+<div class="search-box">
+<input
+id="searchInput"
+type="text"
+placeholder="Pergunte qualquer coisa..."
+onkeypress="if(event.key==='Enter') pesquisar()"
+/>
+
+<button onclick="pesquisar()">Buscar</button>
+</div>
+
+<div class="sugestoes">
+<div class="tag" onclick="perguntaRapida('Oi')">Oi</div>
+<div class="tag" onclick="perguntaRapida('Qual a moeda do Brasil?')">Moeda do Brasil</div>
+<div class="tag" onclick="perguntaRapida('Quem criou o Google?')">Criador do Google</div>
+<div class="tag" onclick="perguntaRapida('Qual o maior planeta?')">Maior planeta</div>
+<div class="tag" onclick="perguntaRapida('Qual a capital da França?')">Capital da França</div>
+</div>
+
+<div id="resposta">
+Olá! Eu sou a IA ProcuraAi 🤖
+</div>
+
+<footer>
+© ProcuraAi Oficial
+</footer>
+
+</div>
+
+<script>
+function pesquisar() {
+  const pergunta = document.getElementById("searchInput").value.toLowerCase().trim();
+  const resposta = document.getElementById("resposta");
+
+  if (!pergunta) return;
+
+  resposta.innerHTML = "Pensando... 🤖";
+
+  setTimeout(() => {
+
+    if (pergunta.includes("oi")) {
+      resposta.innerHTML = "Olá! Eu sou a IA ProcuraAi 🤖 Como posso te ajudar?";
+    }
+
+    else if (pergunta.includes("moeda do brasil")) {
+      resposta.innerHTML = "A moeda oficial do Brasil é o Real (R$) 🇧🇷";
+    }
+
+    else if (pergunta.includes("capital da frança")) {
+      resposta.innerHTML = "A capital da França é Paris 🇫🇷";
+    }
+
+    else if (pergunta.includes("quem criou o google")) {
+      resposta.innerHTML = "O Google foi criado por Larry Page e Sergey Brin.";
+    }
+
+    else if (pergunta.includes("maior planeta")) {
+      resposta.innerHTML = "O maior planeta do Sistema Solar é Júpiter 🪐";
+    }
+
+    else {
+      resposta.innerHTML =
+      "Ainda estou aprendendo 🤖<br><br>Você perguntou: <b>" + pergunta + "</b>";
+    }
+
+  }, 700);
+}
+
+function perguntaRapida(texto){
+  document.getElementById("searchInput").value = texto;
+  pesquisar();
+}
+</script>
+
+</body>
+</html>
